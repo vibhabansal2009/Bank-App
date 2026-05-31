@@ -194,3 +194,21 @@ footer {
     margin-top: 40px;
     font-size: 14px;
 }
+
+/* Two buttons side by side */
+.btn-group {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-group button {
+    width: 50%;
+}
+
+.debit-btn {
+    background-color: #e74c3c;
+}
+
+.debit-btn:hover {
+    background-color: #c0392b;
+}

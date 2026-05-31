@@ -107,11 +107,28 @@
         </form>
     </section>
 
+    <!-- Add Transaction Form -->
+    <section class="form-section">
+        <h2>Add New Transaction</h2>
+        <form>
+            <label>Amount (Rs.)</label>
+            <input type="number" id="amount-input" placeholder="e.g. 500">
+    
+            <div class="btn-group">
+                <button type="button" onclick="addCredit()">+ Credit</button>
+                <button type="button" onclick="addDebit()" class="debit-btn">- Debit</button>
+            </div>
+        </form>
+    </section>
+
+
     <!-- Footer -->
     <footer>
         <p>© 2026 Hera's Bank App. All rights reserved.</p>
     </footer>
 
-</body>
+    <script src="script.js"></script>
+    </body>
+
 
 </html>
