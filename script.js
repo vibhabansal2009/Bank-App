@@ -1,23 +1,34 @@
 // Get the balance element from the page
 var current_balance_el = document.getElementById("balance-amount");
 
+// Get the validation message element
+var message_el = document.getElementById("validation-message");
+
 // Credit button function - ADDS money
 function addCredit() {
 
     var entered_amount_el = document.getElementById("amount-input").value;
 
+    // Validation a - check if input is empty
     if (entered_amount_el === "") {
-        alert("Please enter an amount!");
+        message_el.innerHTML = "Please enter amount.";
+        message_el.style.color = "red";
         return;
     }
 
-    // Add entered amount to current balance
-    var account_balance = parseInt(current_balance_el.innerText) + parseInt(entered_amount_el);
+    // Validation b - check if amount is greater than zero
+    if (parseInt(entered_amount_el) <= 0) {
+        message_el.innerHTML = "Please enter amount greater than 0";
+        message_el.style.color = "red";
+        return;
+    }
 
-    // Display updated balance
+    // All validations passed - add the amount
+    var account_balance = parseInt(current_balance_el.innerText) + parseInt(entered_amount_el);
     current_balance_el.innerHTML = parseInt(account_balance);
 
-    // Clear the input
+    // Clear message and input
+    message_el.innerHTML = "";
     document.getElementById("amount-input").value = "";
 }
 
@@ -26,17 +37,32 @@ function addDebit() {
 
     var entered_amount_el = document.getElementById("amount-input").value;
 
+    // Validation a - check if input is empty
     if (entered_amount_el === "") {
-        alert("Please enter an amount!");
+        message_el.innerHTML = "Please enter amount.";
+        message_el.style.color = "red";
         return;
     }
 
-    // Subtract entered amount from current balance
-    var account_balance = parseInt(current_balance_el.innerText) - parseInt(entered_amount_el);
+    // Validation b - check if amount is greater than zero
+    if (parseInt(entered_amount_el) <= 0) {
+        message_el.innerHTML = "Please enter amount greater than 0";
+        message_el.style.color = "red";
+        return;
+    }
 
-    // Display updated balance
+    // Validation c - check if amount is greater than available balance
+    if (parseInt(entered_amount_el) > parseInt(current_balance_el.innerText)) {
+        message_el.innerHTML = "You don't have balance. Please enter lesser amount.";
+        message_el.style.color = "red";
+        return;
+    }
+
+    // All validations passed - subtract the amount
+    var account_balance = parseInt(current_balance_el.innerText) - parseInt(entered_amount_el);
     current_balance_el.innerHTML = parseInt(account_balance);
 
-    // Clear the input
+    // Clear message and input
+    message_el.innerHTML = "";
     document.getElementById("amount-input").value = "";
 }
